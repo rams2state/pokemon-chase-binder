@@ -144,9 +144,9 @@ function isFiltersActive() {
   const era = document.getElementById('eraFilter').value;
   const rarity = document.getElementById('rarityFilter').value;
   const sort = document.getElementById('sortBy').value;
-  // FEATURE (2026-08-13): default sort is now Oldest First (date-asc) — see
+  // 2026-12-03: default sort is now Newest First (date-desc), per Jordan — see
   // resetFilters() / the <option> order in POKEMON_RARITY_BINDER.html.
-  return search || era || rarity || sort !== 'date-asc' || showOwnedOnly || !!_trendMode;
+  return search || era || rarity || sort !== 'date-desc' || showOwnedOnly || !!_trendMode;
 }
 
 function updateResetBtn() {
@@ -175,11 +175,11 @@ function resetFilters() {
   // First per Jordan's request — Reset must restore to the same default the
   // app now loads with (see the <option> order in POKEMON_RARITY_BINDER.html,
   // which is what actually determines the pre-JS default on first page load).
-  document.getElementById('sortBy').value = 'date-asc';
+  document.getElementById('sortBy').value = 'date-desc';
   // Sync mobile
   ['eraFilterM','rarityFilterM','sortByM'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.value = id === 'sortByM' ? 'date-asc' : '';
+    if (el) el.value = id === 'sortByM' ? 'date-desc' : '';
   });
   // FEATURE (2026-08-02): read-only share view is permanently locked to the
   // owned-only grid — Reset must not turn either of those off (toggleOwnedFilter()
